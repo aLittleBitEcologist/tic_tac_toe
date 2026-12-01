@@ -1,4 +1,6 @@
 # gameparts/parts.py
+FILE_PATH = 'results.txt'
+
 
 class Board:
     """Класс, который описывает игровое поле."""
@@ -7,7 +9,8 @@ class Board:
 
     def __init__(self):
         self.board = [
-            [' ' for _ in range(self.field_size)] for _ in range(self.field_size)
+            [' ' for _ in range(self.field_size)]
+            for _ in range(self.field_size)
         ]
 
     def make_move(self, row, col, player):
@@ -23,7 +26,7 @@ class Board:
             'Объект игрового поля размером '
             f'{self.field_size}x{self.field_size}'
         )
-    
+
     def is_board_full(self):
         for i in range(self.field_size):
             for j in range(self.field_size):
@@ -31,15 +34,24 @@ class Board:
                     return False
         # Иначе - ничья!
         return True
-    
+
     def check_win(self, player):
         for i in range(self.field_size):
-            if (all([self.board[i][j] == player for j in range(self.field_size)]) or
-                    all([self.board[j][i] == player for j in range(self.field_size)])):
+            if (all([self.board[i][j] == player for j
+                     in range(self.field_size)]) or
+                    all([self.board[j][i] == player for j
+                         in range(self.field_size)])):
                 return True
-    
-        if (all([self.board[i][i] == player for i in range(self.field_size)]) or
-                all([self.board[i][self.field_size - 1 - i] == player for i in range(self.field_size)])):
+
+        if (all([self.board[i][i] == player for i in range(self.field_size)])
+            or
+            all([self.board[i][self.field_size - 1 - i] == player for i
+                 in range(self.field_size)])):
             return True
-    
+
         return False
+
+
+def save_result(current_player):
+    with open(FILE_PATH, 'a', encoding='utf-8') as file:
+        file.write(f'Победили {current_player}.\n')

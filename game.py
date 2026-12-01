@@ -1,7 +1,9 @@
 # game.py
 
 from gameparts import Board
+from gameparts.parts import save_result
 from gameparts.exceptions import CellOccupiedError, FieldIndexError
+
 
 def main():
     game = Board()
@@ -48,12 +50,14 @@ def main():
         # После каждого хода надо делать проверку на победу и на ничью.
         if game.check_win(current_player):
             print(f'Победили {current_player}.')
+            save_result(current_player)
             running = False
         elif game.is_board_full():
             print('Ничья!')
             running = False
 
         current_player = 'O' if current_player == 'X' else 'X'
+
 
 if __name__ == '__main__':
     main()
